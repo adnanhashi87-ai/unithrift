@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sell an Item | UniSwap</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css?family=Playfair+Display:700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css?family=Inter:400,700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-top container">
+     <a class="logo" href="homepage.html">Unithrift</a>
+      <form class="search-bar" role="search">
+        <input type="text" id="global-search" placeholder="Search for items" aria-label="Search for items" />
+      </form>
+      <div class="header-actions">
+        <a href="login.html" class="btn btn-secondary">Sign up / Log in</a>
+        <a href="sell.html" class="btn btn-primary">Sell now</a>
+        <a href="basket.html" class="cart-icon" aria-label="Basket">
+          <span class="cart-count" id="cart-count">0</span>
+          <img src="assets/cart.svg" alt="Basket Icon" width="24" />
+        </a>
+      </div>
+    </div>
+
+    <nav class="header-bottom container" aria-label="Category Navigation">
+      <ul class="nav-links">
+        <li><a href="homepage.html">Home</a></li>
+        <li><a href="browse.html">Browse</a></li>
+        <li><a href="furniture.html">Furniture</a></li>
+        <li><a href="tech.html">Tech</a></li>
+        <li><a href="fashion.html">Fashion</a></li>
+        <li><a href="books.html">Books</a></li>
+        <li><a href="kitchenware.html">Kitchenware</a></li>
+        <li><a href="sell.html" aria-current="page">Sell</a></li>
+        <li><a href="donate.html">Donate</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html">Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Sell Form -->
+  <main class="container">
+    <h2 class="selected-items-title">Sell an Item</h2>
+
+    <form id="sell-form" class="vertical-form" aria-label="Sell Item Form">
+  <div class="form-group">
+    <label for="item-title">Item Title</label>
+    <input type="text" id="item-title" name="title" required />
+  </div>
+
+  <div class="form-group">
+    <label for="item-description">Description</label>
+    <textarea id="item-description" name="description" rows="4" required></textarea>
+  </div>
+
+  <div class="form-group">
+    <label for="item-price">Price (£)</label>
+    <input type="number" id="item-price" name="price" min="0" required />
+  </div>
+
+  <div class="form-group">
+    <label for="item-category">Category</label>
+    <select id="item-category" name="category" required>
+      <option value="">Select a category</option>
+      <option value="furniture">Furniture</option>
+      <option value="tech">Tech</option>
+      <option value="fashion">Fashion</option>
+      <option value="books">Books</option>
+      <option value="kitchenware">Kitchenware</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="item-location">Location</label>
+    <input type="text" id="item-location" name="location" required />
+  </div>
+
+  <div class="form-group">
+    <label for="item-image">Image Upload</label>
+    <input type="file" id="item-image" name="image" accept="image/*" />
+  </div>
+
+  <div class="form-group">
+    <label for="item-delivery">Delivery Option</label>
+    <select id="item-delivery" name="delivery" required>
+      <option value="">Select delivery type</option>
+      <option value="pickup">Pickup</option>
+      <option value="delivery">Delivery</option>
+    </select>
+  </div>
+
+  <div class="form-group checkbox">
+    <label for="item-eco">
+      <input type="checkbox" id="item-eco" name="eco" />
+      Eco-friendly item
+    </label>
+  </div>
+
+  <div class="form-group checkbox">
+    <label for="item-featured">
+      <input type="checkbox" id="item-featured" name="featured" />
+      Feature this listing for £5/week
+    </label>
+  </div>
+
+  <div id="payment-section" style="display: none;">
+    <p>To feature your listing, you’ll be redirected to payment after submission.</p>
+  </div>
+
+  <button type="submit" class="btn btn-primary">Submit Listing</button>
+</form>
+
+    <div id="sell-success" style="display:none;">
+      <p>Your item has been listed successfully!</p>
+      <a href="browse.html" class="btn btn-secondary">Browse Listings</a>
+    </div>
+
+    <div id="product-preview" class="product-preview"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo" aria-labelledby="site-footer-title">
+    <div class="container">
+      <nav class="footer-links" aria-label="Footer">
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="Terms&conditions.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+      <p class="footer-copy">© 2025 UniSwap. For students of University of Sheffield & Sheffield Hallam.</p>
+    </div>
+  </footer>
+
+  <!-- Listing Script -->
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+  const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+  if (!isLoggedIn) {
+    alert("You must be logged in to sell an item.");
+    window.location.href = "register.html";
+    return;
+  }
+
+  const form = document.getElementById("sell-form");
+  const successMessage = document.getElementById("sell-success");
+  const previewContainer = document.getElementById("product-preview");
+
+  // Toggle payment section visibility
+  document.getElementById("item-featured").addEventListener("change", function () {
+    document.getElementById("payment-section").style.display = this.checked ? "block" : "none";
+  });
+
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const formData = new FormData();
+    const title = document.getElementById("item-title").value.trim();
+    const description = document.getElementById("item-description").value.trim();
+    const price = parseFloat(document.getElementById("item-price").value);
+    const category = document.getElementById("item-category").value.toLowerCase();
+    const location = document.getElementById("item-location").value.trim();
+    const delivery = document.getElementById("item-delivery").value;
+    const eco = document.getElementById("item-eco").checked;
+    const imageInput = document.getElementById("item-image");
+    const isFeatured = document.getElementById("item-featured").checked;
+    const featuredUntil = isFeatured
+      ? new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString()
+      : null;
+
+    if (!title || !description || isNaN(price) || !category || !location || !delivery) {
+      alert("Please fill in all required fields.");
+      return;
+    }
+
+    formData.append("title", title);
+    formData.append("description", description);
+    formData.append("price", price);
+    formData.append("category", category);
+    formData.append("location", location);
+    formData.append("delivery", delivery);
+    formData.append("eco", eco ? "true" : "false");
+    formData.append("isFeatured", isFeatured ? "true" : "false");
+    formData.append("featuredUntil", featuredUntil);
+
+    if (imageInput.files[0]) {
+      formData.append("image", imageInput.files[0]);
+    }
+
+    try {
+      const res = await fetch("http://localhost:5000/products", {
+        method: "POST",
+        body: formData
+      });
+
+      const data = await res.json();
+
+      if (res.ok) {
+        form.style.display = "none";
+        successMessage.style.display = "block";
+
+        previewContainer.innerHTML = `
+          <h3>${data.product.title}</h3>
+          <p>${data.product.description}</p>
+          <strong>£${data.product.price}</strong>
+          <img src="http://localhost:5000/uploads/${data.product.image}" alt="${data.product.title}" width="150" />
+        `;
+
+        if (isFeatured) {
+          alert("Redirecting to Stripe for featured listing...");
+
+          const paymentRes = await fetch("http://localhost:5000/api/payment/create-checkout-session", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              productId: data.product._id, // ✅ use MongoDB _id
+              title: data.product.title,
+              price: 500 // £5.00 for featured listing
+            })
+          });
+
+          const paymentData = await paymentRes.json();
+          if (paymentData.url) {
+            window.location.href = paymentData.url;
+            return;
+          } else {
+            alert("Payment setup failed.");
+          }
+        }
+      } else {
+        alert("Error: " + data.error);
+      }
+    } catch (err) {
+      console.error("❌ Network error:", err);
+      alert("Network error. Please try again.");
+    }
+  });
+});
+</script>
+
+  <script src="script.js"></script>
+  <script src="products.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kitchenware Listings | UniSwap</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css?family=Playfair+Display:700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css?family=Inter:400,700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-top container">
+      <a class="logo" href="homepage.html">Unithrift</a>
+      <form class="search-bar" role="search">
+        <input type="text" id="global-search" placeholder="Search for items" aria-label="Search for items" />
+      </form>
+      <div class="header-actions">
+        <a href="login.html" class="btn btn-secondary">Sign up / Log in</a>
+        <a href="sell.html" class="btn btn-primary">Sell now</a>
+        <a href="basket.html" class="cart-icon" aria-label="Basket">
+          <span class="cart-count" id="cart-count">0</span>
+          <img src="assets/cart.svg" alt="Basket Icon" />
+        </a>
+      </div>
+    </div>
+
+    <nav class="header-bottom container" aria-label="Category Navigation">
+      <ul class="nav-links">
+        <li><a href="homepage.html">Home</a></li>
+        <li><a href="browse.html">Browse</a></li>
+        <li><a href="furniture.html">Furniture</a></li>
+        <li><a href="tech.html">Tech</a></li>
+        <li><a href="fashion.html">Fashion</a></li>
+        <li><a href="books.html">Books</a></li>
+        <li><a href="kitchenware.html" aria-current="page">Kitchenware</a></li>
+        <li><a href="sell.html">Sell</a></li>
+        <li><a href="donate.html">Donate</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html">Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <img class="homepage-header" src="images/kitchenware-banner.jpg" alt="Kitchenware Banner" />
+  </section>
+
+  <!-- Main -->
+  <main class="container">
+    <h2 class="selected-items-title">Kitchenware Listings</h2>
+
+    <form id="filter-form" class="filter-form">
+      <div class="filter-group">
+        <label for="price">Price Range:</label>
+        <select id="price">
+          <option value="">Any</option>
+          <option value="0-20">£0–£20</option>
+          <option value="20-50">£20–£50</option>
+          <option value="50-200">£50–£200</option>
+          <option value="200+">£200+</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="delivery">Delivery Option:</label>
+        <select id="delivery">
+          <option value="">Any</option>
+          <option value="pickup">Pickup</option>
+          <option value="delivery">Delivery</option>
+        </select>
+      </div>
+
+      <div class="filter-group checkbox">
+        <label>
+          <input type="checkbox" id="eco" />
+          Eco Only
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn-secondary">Apply Filters</button>
+    </form>
+
+    <div id="product-grid" class="product-grid"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo" aria-labelledby="site-footer-title">
+    <div class="container">
+      <nav class="footer-links" aria-label="Footer">
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="Terms&conditions.html">Terms and Conditions</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+      <p class="footer-copy">© 2025 UniSwap. For students of University</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="products.js"></script>
+</body>
+</html>

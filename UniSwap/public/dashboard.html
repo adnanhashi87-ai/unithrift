@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Seller Dashboard | UniSwap Sheffield</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css?family=Playfair+Display:700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css?family=Inter:400,700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-top container">
+     <a class="logo" href="homepage.html">Unithrift</a>
+      <form class="search-bar" role="search">
+        <input type="text" id="global-search" placeholder="Search for items" aria-label="Search for items" />
+      </form>
+      <div class="header-actions">
+        <a href="login.html" class="btn btn-secondary">Sign up / Log in</a>
+        <a href="sell.html" class="btn btn-primary">Sell now</a>
+        <a href="basket.html" class="cart-icon" aria-label="Basket">
+          <span class="cart-count" id="cart-count">0</span>
+          <img src="assets/cart.svg" alt="Basket Icon" />
+        </a>
+      </div>
+    </div>
+
+    <nav class="header-bottom container" aria-label="Category Navigation">
+      <ul class="nav-links">
+        <li><a href="homepage.html">Home</a></li>
+        <li><a href="browse.html">Browse</a></li>
+        <li><a href="furniture.html">Furniture</a></li>
+        <li><a href="tech.html">Tech</a></li>
+        <li><a href="fashion.html">Fashion</a></li>
+        <li><a href="books.html">Books</a></li>
+        <li><a href="kitchenware.html">Kitchenware</a></li>
+        <li><a href="sell.html">Sell</a></li>
+        <li><a href="donate.html">Donate</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="dashboard.html" aria-current="page">Dashboard</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Dashboard -->
+  <main class="container">
+    <h2 class="selected-items-title">Seller Dashboard</h2>
+
+    <!-- Add Item Form -->
+    <form id="add-item-form" class="vertical-form">
+      <div class="form-group">
+        <label for="item-name">Item Name</label>
+        <input type="text" id="item-name" name="itemName" required />
+      </div>
+
+      <div class="form-group">
+        <label for="item-category">Category</label>
+        <select id="item-category" name="category" required>
+          <option value="">Select category</option>
+          <option value="Tech">Tech</option>
+          <option value="Kitchenware">Kitchenware</option>
+          <option value="Furniture">Furniture</option>
+          <option value="Books">Books</option>
+          <option value="Fashion">Fashion</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="item-description">Description</label>
+        <textarea id="item-description" name="description" rows="3" required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="item-price">Price (£)</label>
+        <input type="number" id="item-price" name="price" min="0" required />
+      </div>
+
+      <button type="submit" class="btn btn-primary">Add Item</button>
+    </form>
+
+    <!-- Items Table -->
+    <section class="section">
+      <h3>Your Listings</h3>
+      <table id="items-table" class="dashboard-table">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Category</th>
+            <th>Description</th>
+            <th>Seller Price</th>
+            <th>Buyer Price</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Items will render here -->
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- Footer -->
+    <!-- Footer -->
+   <footer class="site-footer" role="contentinfo" aria-labelledby="site-footer-title">
+    <div class="container">
+      <nav class="footer-links" aria-label="Footer">
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="Terms&conditions.html">Terms and Conditions</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+      <p class="footer-copy">© 2025 UniSwap. For students of University
+  </div>
+  </footer>
+  <script src="script.js"></script>
+   <script src="products.js"></script>
+</body>
+</html>
